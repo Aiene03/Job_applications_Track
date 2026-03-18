@@ -1,0 +1,11 @@
+# Job Application Tracker - Root .htaccess
+# Redirect all requests to the public folder
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /job_Application/
+
+    # If the request is for a real file or directory in public, serve it
+    RewriteCond %{REQUEST_URI} !^/job_Application/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
